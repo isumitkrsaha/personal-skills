@@ -19,6 +19,9 @@ for d in .claude .agents; do
     [ -f "$h/$d/skills/$s/SKILL.md" ] && [ ! -L "$h/$d/skills/$s" ] || fail "$d $s not copied"
   done
 done
+for d in .claude .agents; do
+  [ -f "$h/$d/skills/straight-talk/references/running-work.md" ] || fail "$d reference not copied"
+done
 [ ! -e "$h/.codex/AGENTS.md" ] && [ ! -e "$h/.claude/CLAUDE.md" ] || fail "wrote a rules file"
 
 out=$(run "$h" both)

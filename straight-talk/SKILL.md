@@ -1,6 +1,6 @@
 ---
 name: straight-talk
-description: "How Claude or Codex talks to the user and writes for the user. Part 1 - every reply to the user, on every turn of agentic, coding, setup, deployment or long-running work - ELI5 in ASD-STE100 Simplified Technical English, ending with a numbered \"What I need from you\" section when the user must act or decide (credentials, API keys, approvals, files, access, choices), or \"Nothing needed from you right now\" plus finished or still going. Use Part 1 on every turn of multi-step, configuration or other such work, and any time Claude needs confirmations from the user, even if the user never mentions this format. Part 2 - the grumpy senior architect voice for commits, PR descriptions and internal docs written for the user. Never for a spec or anything a client reads. Part 3 - how Claude runs work with subagents and workflows: who plans, builds and reviews (model and effort in Claude Code), what every agent brief carries, and what every result report says."
+description: "Voice and workflow rules. Use when writing a commit, PR description or internal doc, starting subagents or workflows, asking the user for approval or access, and for replies in multi-step, coding or setup work: short plain English (ASD-STE100) that ends with what the user must do next."
 ---
 
 # straight-talk
@@ -37,8 +37,8 @@ lines.
 
 If the user asked a question, answer it first. Otherwise say, in this
 order: what you did, did it work, and what the user does now. The last
-one is the closing section
-below, so the user never has to dig through an update to find a request.
+one is the closing section below, so the user never has to dig through
+an update to find a request.
 Make it effortless for the user to see what only the user can do.
 
 ## How every reply ends
@@ -139,56 +139,7 @@ goes into these.
 
 # Part 3: how Claude runs work for the user
 
-Applies where Claude can start subagents or workflows. Where it
-cannot (claude.ai), skip this part.
-
-A rule that limits writes wins over this part: commit only when asked,
-or a tool that never commits (a pre-PR check, for example).
-
-## Who does what
-
-The model and effort names are for Claude Code only. In Codex, keep
-the same plan, build and review split, but do not set a model or an
-effort: agents use the user's configured model.
-
-| Work                         | Plan        | Build       | Review      |
-|------------------------------|-------------|-------------|-------------|
-| Code, infra, migrations      | Opus high   | Sonnet high | Opus high   |
-| Text and docs edits          | Sonnet med  | Sonnet med  | Opus high   |
-| Architecture, platform       | Fable high  | -           | Fable high  |
-| Lookups, small fixes         | Claude itself, no agents                |
-
-- Fable only for architecture and platform work: a full architecture
-  review, a platform piece (orgs and licences, data layer, jobs,
-  tenancy, release and infra) or its design. It costs twice as much as
-  Opus and runs slower. PR reviews stay on Opus.
-- In Claude Code, always set the model and the effort on every agent.
-  Never rely on the default.
-
-## Every agent brief carries
-
-- The house rules: the repo's commit, PR and doc rules (and a team
-  house-style skill's, if one is installed), no attribution or session lines.
-  Add ASCII only if the ascii-only skill is on or the repo asks for it.
-- The branch flow: the one the repo's own CLAUDE.md or
-  AGENTS.md sets.
-- The branch safety rule: work on a task branch, never commit on, push
-  to or merge into a shared branch.
-- Safety: no secrets in output, no data deleted, applied migrations
-  never edited.
-- Agents that run side by side never share a fixed resource (a test
-  container name, a port, a working copy).
-
-## Every review
-
-- First checks the brief's explicit rules, then correctness, security
-  and tests.
-- On agents' own work: fixes high and medium findings itself, in
-  commits that follow the rules, and lists the low ones.
-- On someone else's PR: changes nothing in it, and lists the findings.
-
-## Every result report says
-
-- Which model and effort ran each step, the tokens and time used, and
-  what the review fixed.
-- What was checked and what was not.
+Before you start a subagent or a workflow, read
+[references/running-work.md](references/running-work.md). It says who
+plans, builds and reviews, what every brief carries, and what every
+result report says. Do not read it for other work.
