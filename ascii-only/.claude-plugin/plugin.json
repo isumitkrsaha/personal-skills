@@ -1,0 +1,1 @@
+{"name": "ascii-only", "description": "Restrict all assistant output to plain 7-bit ASCII - no em dashes, en dashes, smart quotes, ellipsis characters, arrows, box-drawing, or emoji. Use when the user says \"ascii only\", \"no em dash\", \"no emoji\", \"plain text only\", \"no unicode\", or complains about em dashes, smart quotes, or emoji in output."}
