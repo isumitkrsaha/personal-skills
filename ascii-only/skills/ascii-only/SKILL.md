@@ -39,6 +39,12 @@ really has those bytes). Preserve those verbatim, do not transliterate data.
 Before sending a reply or writing a file, scan it for bytes above 0x7F and
 replace them per the table. To verify a file:
 
-```bash
-LC_ALL=C grep -n '[^[:print:][:cntrl:]]' FILE || echo "clean"
+```sh
+perl -e '-f $ARGV[0] && open(F, "<", $ARGV[0]) or die "cannot read: $ARGV[0]\n";
+while (<F>) { if (/[^\x00-\x7F]/) { print "$.:$_"; $bad = 1 } }
+if ($bad) { exit 1 } print "clean\n"' FILE
 ```
+
+It prints `clean` only for a readable file with no byte above 0x7F.
+Otherwise it prints the bad lines, or why it cannot read the file, and
+exits with an error.
